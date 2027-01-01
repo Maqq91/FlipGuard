@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.2.0</Version>
+    <Product>FlipGuard</Product>
+    <Authors>Maqq91 and FlipGuard contributors</Authors>
+    <Copyright>Copyright (c) 2027 Maqq91 and FlipGuard contributors</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- A vulnerability reported in a package tomorrow should be visible, but not stop everyone from building. -->
+    <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <!-- Keeps the folders of the build machine out of the published program. -->
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>

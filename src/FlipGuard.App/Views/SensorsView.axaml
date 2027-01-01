@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FlipGuard.App.ViewModels"
+             x:Class="FlipGuard.App.Views.SensorsView"
+             x:DataType="vm:MainViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.failed">
+      <Setter Property="Foreground" Value="{StaticResource Warn}" />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer>
+    <StackPanel Margin="0,20,36,32" Spacing="28">
+      <StackPanel>
+        <Border Classes="row" BorderThickness="0" Padding="0,0,0,12">
+          <Grid ColumnDefinitions="220,*" ColumnSpacing="28">
+            <TextBlock Classes="name" Text="{Binding Text.SensorFrames}" />
+            <StackPanel Grid.Column="1" Spacing="10">
+              <TextBlock Text="{Binding FrameSensorText}" Classes.failed="{Binding IsFrameSensorFailed}" />
+              <Button Content="{Binding DownloadText}" Command="{Binding DownloadCaptureToolCommand}"
+                      IsVisible="{Binding MissingTool, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Classes="row">
+          <Grid ColumnDefinitions="220,*" ColumnSpacing="28">
+            <TextBlock Classes="name" Text="{Binding Text.SensorLibraries}" />
+            <TextBlock Grid.Column="1" Text="{Binding LibrarySensorText}" Classes.failed="{Binding IsLibrarySensorFailed}" />
+          </Grid>
+        </Border>
+        <Border Classes="row">
+          <Grid ColumnDefinitions="220,*" ColumnSpacing="28">
+            <TextBlock Classes="name" Text="G-SYNC" />
+            <TextBlock Grid.Column="1" Text="{Binding VrrSensorText}" Classes.failed="{Binding IsVrrSensorFailed}" />
+          </Grid>
+        </Border>
+        <Border Classes="row">
+          <Grid ColumnDefinitions="220,*" ColumnSpacing="28">
+            <TextBlock Classes="name" Text="{Binding Text.SensorCost}" />
+            <TextBlock Grid.Column="1" Text="{Binding CostText}" />
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <StackPanel Spacing="10">
+        <TextBlock Classes="section" Text="{Binding Text.Options}" />
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <CheckBox IsChecked="{Binding SoundOnDetour}" Content="{Binding Text.SoundOnDetour}" />
+          <Button Content="{Binding Text.Play}" Command="{Binding PlayDetourSoundCommand}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <CheckBox IsChecked="{Binding SoundOnCaution}" Content="{Binding Text.SoundOnCaution}" />
+          <Button Content="{Binding Text.Play}" Command="{Binding PlayCautionSoundCommand}" />
+        </StackPanel>
+        <CheckBox IsChecked="{Binding IsAutostartOn}" IsEnabled="{Binding CanAutostart}" Content="{Binding Text.StartWithWindows}" />
+        <CheckBox IsChecked="{Binding HasPulsar}" Content="{Binding Text.HasPulsar}" />
+        <StackPanel Spacing="8" Margin="30,0,0,0" IsVisible="{Binding HasPulsar}">
+          <TextBlock Classes="quiet" Text="{Binding Text.PulsarLowFpsHint}" />
+          <NumericUpDown Value="{Binding PulsarLowFps}" Minimum="40" Maximum="120" Increment="5" FormatString="0"
+                         ClipValueToMinMax="True" Width="140" HorizontalAlignment="Left" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Spacing="8">
+        <TextBlock Classes="name" Text="{Binding Text.Language}" />
+        <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" Width="220">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:LanguageOption">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+
+      <StackPanel Spacing="8">
+        <TextBlock Classes="name" Text="{Binding Text.WindowedGames}" />
+        <TextBlock Classes="quiet" Text="{Binding Text.WindowedGamesHint}" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <TextBox Text="{Binding GamesText}" />
+          <Button Grid.Column="1" Content="{Binding Text.SaveList}" Command="{Binding SaveGamesCommand}" />
+        </Grid>
+      </StackPanel>
+
+      <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Content="{Binding Text.SaveReport}" Command="{Binding SaveReportCommand}" />
+          <Button Content="{Binding Text.ProjectPage}" Command="{Binding OpenProjectPageCommand}"
+                  IsVisible="{x:Static vm:MainViewModel.HasProjectPage}" />
+        </StackPanel>
+        <TextBlock Classes="quiet" Text="{Binding Message}" IsVisible="{Binding !!Message.Length}" />
+        <TextBlock Classes="quiet" Text="{x:Static vm:MainViewModel.VersionText}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

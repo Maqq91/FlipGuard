@@ -1,0 +1,25 @@
+name: Something is wrong
+description: FlipGuard shows something you do not believe, misses an overlay, or does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game and display mode
+      placeholder: "Example: Le Mans Ultimate, borderless"
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report
+      description: >
+        Press Save diagnostic report in the last tab, best while the problem is visible. The report names running programs
+        and the titles of windows that stay on top. Read it and remove what you do not want to show here.
+      render: text
+    validations:
+      required: true

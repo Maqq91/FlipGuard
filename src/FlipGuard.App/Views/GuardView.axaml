@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FlipGuard.App.ViewModels"
+             x:Class="FlipGuard.App.Views.GuardView"
+             x:DataType="vm:MainViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="0,20,36,32" Spacing="28">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,10">
+          <Button DockPanel.Dock="Right" VerticalAlignment="Top" Content="{Binding Text.CheckNow}" Command="{Binding RefreshGuardsCommand}" />
+          <TextBlock Classes="quiet" Margin="0,4,28,0" Text="{Binding Text.SettingsIntro}" />
+        </DockPanel>
+        <ItemsControl ItemsSource="{Binding Guards}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:GuardRow">
+              <Border Classes="row" Padding="0,8">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="28">
+                  <CheckBox IsChecked="{Binding IsWatched, Mode=OneWay}"
+                            VerticalAlignment="Top" Padding="10,6,0,0"
+                            Content="{Binding Name}"
+                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).ToggleWatchedCommand}"
+                            CommandParameter="{Binding Id}" />
+                  <StackPanel Grid.Column="1" Margin="0,5,0,0">
+                    <TextBlock Text="{Binding Current}" IsVisible="{Binding !IsBad}" Foreground="{StaticResource Dust}" />
+                    <TextBlock Text="{Binding Current}" IsVisible="{Binding IsBad}" Foreground="{StaticResource Warn}" />
+                    <TextBlock Classes="quiet" Text="{Binding Hint}" IsVisible="{Binding ShowsHint}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="section" Text="{Binding Text.WindowsSwitches}" Margin="0,0,0,8" />
+        <ItemsControl ItemsSource="{Binding Facts}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:FactRow">
+              <Border Classes="row">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="28">
+                  <TextBlock Classes="name" Text="{Binding Name}" />
+                  <StackPanel Grid.Column="1">
+                    <TextBlock Text="{Binding Value}" />
+                    <TextBlock Classes="quiet" Text="{Binding Meaning}" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

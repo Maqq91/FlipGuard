@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:FlipGuard.App"
+        xmlns:vm="using:FlipGuard.App.ViewModels"
+        xmlns:views="using:FlipGuard.App.Views"
+        xmlns:controls="using:FlipGuard.App.Controls"
+        x:Class="FlipGuard.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="FlipGuard"
+        Icon="/Assets/flipguard.ico"
+        Width="960" Height="800" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*">
+    <Border Background="{Binding Level, Converter={x:Static app:FlagColors.Field}}" Padding="36,20,36,22">
+      <StackPanel TextElement.Foreground="{Binding Level, Converter={x:Static app:FlagColors.Ink}}">
+        <TextBlock Classes="headline" Text="{Binding Headline}" />
+        <TextBlock Text="{Binding Detail}" FontSize="17" LineHeight="24" Margin="0,0,0,20" MinHeight="24" />
+        <controls:RouteView Level="{Binding Level}"
+                            Game="{Binding GameLabel}"
+                            Display="{Binding MonitorLabel}"
+                            Obstacles="{Binding Obstacles}"
+                            Ink="{Binding Level, Converter={x:Static app:FlagColors.Ink}}"
+                            Field="{Binding Level, Converter={x:Static app:FlagColors.Field}}"
+                            FontFamily="{StaticResource SignFont}" />
+      </StackPanel>
+    </Border>
+
+    <TabControl Grid.Row="1" Margin="36,8,0,0">
+      <TabItem Header="{Binding Text.TabNow}"><views:NowView /></TabItem>
+      <TabItem Header="{Binding Text.TabSettings}"><views:GuardView /></TabItem>
+      <TabItem Header="{Binding Text.TabSessions}"><views:SessionsView /></TabItem>
+      <TabItem Header="{Binding Text.TabOptions}"><views:SensorsView /></TabItem>
+    </TabControl>
+  </Grid>
+</Window>

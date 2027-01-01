@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FlipGuard.App.ViewModels"
+             xmlns:views="using:FlipGuard.App.Views"
+             x:Class="FlipGuard.App.Views.SessionsView"
+             x:DataType="vm:MainViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="0,20,36,32" Spacing="28">
+
+      <StackPanel IsVisible="{Binding !!Contrasts.Count}">
+        <TextBlock Classes="section" Text="{Binding Text.WithAndWithout}" Margin="0,0,0,4" />
+        <TextBlock Classes="quiet" Text="{Binding Text.WithAndWithoutHint}" Margin="0,0,0,4" />
+        <ItemsControl ItemsSource="{Binding Contrasts}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ContrastRow">
+              <StackPanel Margin="0,12,0,0">
+                <Grid ColumnDefinitions="*,200,200" Margin="0,0,0,6">
+                  <TextBlock Classes="name" Text="{Binding Title}" />
+                  <TextBlock Grid.Column="1" Classes="quiet" Text="{Binding With}" />
+                  <TextBlock Grid.Column="2" Classes="quiet" Text="{Binding Without}" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Lines}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ContrastLine">
+                      <Border Classes="row" Padding="0,7">
+                        <Grid ColumnDefinitions="*,200,200">
+                          <TextBlock Text="{Binding Name}" />
+                          <TextBlock Grid.Column="1" Text="{Binding With}" FontFeatures="+tnum" />
+                          <TextBlock Grid.Column="2" Text="{Binding Without}" FontFeatures="+tnum" />
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <StackPanel IsVisible="{Binding !!Factors.Count}">
+        <TextBlock Classes="section" Text="{Binding Text.BadAgainstSharp}" Margin="0,0,0,4" />
+        <TextBlock Classes="quiet" Text="{Binding Text.BadAgainstSharpHint}" Margin="0,0,0,8" />
+        <Grid ColumnDefinitions="*,120,120" Margin="0,0,0,6">
+          <TextBlock Grid.Column="1" Classes="quiet" Text="{Binding Text.InBad}" />
+          <TextBlock Grid.Column="2" Classes="quiet" Text="{Binding Text.InSharp}" />
+        </Grid>
+        <ItemsControl ItemsSource="{Binding Factors}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:FactorRow">
+              <Border Classes="row" Padding="0,7">
+                <Grid ColumnDefinitions="*,120,120">
+                  <TextBlock Text="{Binding Description}" FontWeight="Medium" />
+                  <TextBlock Grid.Column="1" Text="{Binding Bad}" FontFeatures="+tnum" />
+                  <TextBlock Grid.Column="2" Text="{Binding Sharp}" FontFeatures="+tnum" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <StackPanel Spacing="10">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" VerticalAlignment="Top" Content="{Binding Text.OpenFolder}"
+                  Command="{Binding OpenGameLogsCommand}" ToolTip.Tip="{Binding Text.OpenFolderHint}" />
+          <TextBlock Classes="quiet" Margin="0,4,28,0" Text="{Binding SessionsNote}" />
+        </DockPanel>
+        <ItemsControl ItemsSource="{Binding Sessions}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SessionRow">
+              <views:SessionRowView />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

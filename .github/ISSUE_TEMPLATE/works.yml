@@ -1,0 +1,15 @@
+name: It works here
+description: Tell us about a PC on which FlipGuard works. AMD and Intel graphics cards are still untested.
+body:
+  - type: input
+    id: pc
+    attributes:
+      label: Graphics card, monitor and Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: A game
+      description: Press Copy next to a session and paste the text.
+      render: text

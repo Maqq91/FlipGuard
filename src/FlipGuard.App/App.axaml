@@ -1,0 +1,24 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FlipGuard.App.App"
+             Name="FlipGuard"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <FontFamily x:Key="TextFont">avares://FlipGuard/Assets/Fonts#Barlow</FontFamily>
+    <FontFamily x:Key="SignFont">avares://FlipGuard/Assets/Fonts#Barlow Semi Condensed</FontFamily>
+
+    <!-- Surfaces and inks of the road; the flag colours live in FlagColors.cs. -->
+    <SolidColorBrush x:Key="Asphalt" Color="#25282B" />
+    <SolidColorBrush x:Key="Kerb" Color="#3B4044" />
+    <SolidColorBrush x:Key="Paint" Color="#F1F2EE" />
+    <SolidColorBrush x:Key="Dust" Color="#A7ACAF" />
+    <SolidColorBrush x:Key="Good" Color="#3FB37A" />
+    <SolidColorBrush x:Key="Warn" Color="#F0B429" />
+    <SolidColorBrush x:Key="Bad" Color="#EE6A5C" />
+    <SolidColorBrush x:Key="Lane" Color="#8E9498" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://FlipGuard/Views/Styles.axaml" />
+  </Application.Styles>
+</Application>

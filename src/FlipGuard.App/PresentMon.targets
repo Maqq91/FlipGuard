@@ -1,0 +1,23 @@
+<Project>
+  <!-- With -p:BundlePresentMon=true, publishing adds Intel's PresentMon, so that nobody has to download it in the app.
+       The version and the hash must be those in PresentMonRelease.cs. A test compares them. -->
+  <PropertyGroup>
+    <PresentMonVersion>2.6.1</PresentMonVersion>
+    <PresentMonSha256>809c339627136cb618b1c702a330045614d90bed42a9a4c74f0d817d8142845a</PresentMonSha256>
+    <PresentMonLicenseSha256>4c949341b1893c8c6ad82f7fb4eedf622cd1fd9c22a9af8f19b2dac19d1947b6</PresentMonLicenseSha256>
+  </PropertyGroup>
+
+  <Target Name="BundlePresentMon" AfterTargets="Publish" Condition="'$(BundlePresentMon)' == 'true'">
+    <PropertyGroup>
+      <_PresentMonFolder>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)presentmon/</_PresentMonFolder>
+      <_PresentMonFile>PresentMon-$(PresentMonVersion)-x64.exe</_PresentMonFile>
+    </PropertyGroup>
+    <DownloadFile SourceUrl="https://github.com/GameTechDev/PresentMon/releases/download/v$(PresentMonVersion)/$(_PresentMonFile)"
+                  DestinationFolder="$(_PresentMonFolder)" Retries="3" />
+    <DownloadFile SourceUrl="https://raw.githubusercontent.com/GameTechDev/PresentMon/v$(PresentMonVersion)/LICENSE.txt"
+                  DestinationFolder="$(_PresentMonFolder)" DestinationFileName="PresentMon-LICENSE.txt" Retries="3" />
+    <VerifyFileHash File="$(_PresentMonFolder)$(_PresentMonFile)" Hash="$(PresentMonSha256)" />
+    <VerifyFileHash File="$(_PresentMonFolder)PresentMon-LICENSE.txt" Hash="$(PresentMonLicenseSha256)" />
+    <Copy SourceFiles="$(_PresentMonFolder)$(_PresentMonFile);$(_PresentMonFolder)PresentMon-LICENSE.txt" DestinationFolder="$(PublishDir)tools" />
+  </Target>
+</Project>

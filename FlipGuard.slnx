@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FlipGuard.App/FlipGuard.App.csproj" />
+    <Project Path="src/FlipGuard.Core/FlipGuard.Core.csproj" />
+    <Project Path="src/FlipGuard.Windows/FlipGuard.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FakePresentMon/FakePresentMon.csproj" />
+    <Project Path="tests/FlipGuard.Tests/FlipGuard.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FlipGuard.App.ViewModels"
+             xmlns:controls="using:FlipGuard.App.Controls"
+             x:Class="FlipGuard.App.Views.SessionRowView"
+             x:DataType="vm:SessionRow">
+  <Border Classes="row">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="28">
+      <StackPanel Spacing="4">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <TextBlock Text="{Binding Game}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+          <TextBlock Grid.Column="1" Text="{Binding When}" Classes="quiet" />
+        </Grid>
+        <controls:SessionStrip IsCompact="True"
+                               Timeline="{Binding Timeline}"
+                               Duration="{Binding Duration}"
+                               Start="{Binding StartedAt}"
+                               Text="{Binding Text}"
+                               DirectBrush="{StaticResource Lane}"
+                               DetourBrush="{StaticResource Bad}"
+                               TextBrush="{StaticResource Dust}" />
+        <TextBlock Text="{Binding Rates}" FontWeight="Medium" FontFeatures="+tnum" />
+        <TextBlock Text="{Binding Evenness}" FontFeatures="+tnum" IsVisible="{Binding !!Evenness.Length}" />
+        <TextBlock Text="{Binding Mode}" Classes="quiet" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <Button Content="{Binding Text.Sharp}" Classes.chosen="{Binding IsSharp}" ToolTip.Tip="{Binding Text.SharpHint}"
+                Command="{Binding $parent[TabControl].((vm:MainViewModel)DataContext).RateSharpCommand}"
+                CommandParameter="{Binding}" />
+        <Button Content="{Binding Text.Bad}" Classes.chosen="{Binding IsBad}" ToolTip.Tip="{Binding Text.BadHint}"
+                Command="{Binding $parent[TabControl].((vm:MainViewModel)DataContext).RateBadCommand}"
+                CommandParameter="{Binding}" />
+        <Button Content="{Binding Text.Log}" ToolTip.Tip="{Binding Text.LogHint}"
+                Command="{Binding $parent[TabControl].((vm:MainViewModel)DataContext).OpenGameLogCommand}"
+                CommandParameter="{Binding}" />
+        <Button Content="{Binding Text.Copy}" Click="OnCopy" ToolTip.Tip="{Binding Text.CopyHint}" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

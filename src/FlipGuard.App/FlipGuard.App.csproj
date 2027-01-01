@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>FlipGuard</AssemblyName>
+    <RootNamespace>FlipGuard.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\flipguard.ico</ApplicationIcon>
+    <AssemblyTitle>FlipGuard</AssemblyTitle>
+    <Description>Shows whether the frames of a game go straight to the screen, and what gets in their way.</Description>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- A small background program needs no extra collector threads next to a game. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- Native libraries stay next to the exe. Extracting them to the user's temp folder would let any program replace
+         a library that an elevated process loads. -->
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FlipGuard.Core\FlipGuard.Core.csproj" />
+    <ProjectReference Include="..\FlipGuard.Windows\FlipGuard.Windows.csproj" />
+    <AvaloniaResource Include="Assets\**" />
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatform">
+      <_Parameter1>windows10.0.19041.0</_Parameter1>
+    </AssemblyAttribute>
+    <InternalsVisibleTo Include="FlipGuard.Tests" />
+    <!-- The release workflow passes the address of the repository, and the app shows a link to it. -->
+    <AssemblyMetadata Include="ProjectPage" Value="$(ProjectPage)" Condition="'$(ProjectPage)' != ''" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\LICENSE;..\..\THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="Assets\Fonts\Barlow-OFL.txt" Link="licenses\Barlow\OFL.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <Import Project="PresentMon.targets" />
+
+  <!-- Native symbols are 100 MB, and the ANGLE library is never loaded: FlipGuard draws without the GPU. -->
+  <Target Name="TrimPublishedFiles" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' Or '%(Filename)' == 'av_libglesv2'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- License files of everything inside the exe, taken from the packages themselves, so they always match the versions.
+       Packages that bring none are covered by THIRD-PARTY-NOTICES.md. -->
+  <Target Name="CollectLicenses" AfterTargets="TrimPublishedFiles" Condition="'$(RuntimeIdentifier)' != ''">
+    <ItemGroup>
+      <_Package Include="%(ResolvedFileToPublish.NuGetPackageId)" Version="%(ResolvedFileToPublish.NuGetPackageVersion)" />
+      <_PackageFile Include="$(NuGetPackageRoot)$([System.String]::Copy('%(_Package.Identity)').ToLowerInvariant())/%(_Package.Version)/*" Package="%(_Package.Identity)" />
+      <ResolvedFileToPublish Include="@(_PackageFile)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)', '(?i)^(license|third-?party-?notices)$'))"
+                             RelativePath="licenses/%(_PackageFile.Package)/%(_PackageFile.Filename)%(_PackageFile.Extension)"
+                             CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
+</Project>
